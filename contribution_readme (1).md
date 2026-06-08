@@ -1,15 +1,19 @@
 # Contribution [#]: [Issue Title]
 
-**Contribution Number:** [1 / 2 / 3]  
-**Student:** [Your Name]  
-**Issue:** [GitHub issue link]  
-**Status:** [Phase I / Phase II / Phase III / Phase IV] [In Progress / Complete]
+**Contribution Number: 1** 
+**Student:** Jeffrey Chu
+**Issue:** https://github.com/dimensionalOS/dimos/issues/1627 
+**Status:** Phase 1 Complete
 
 ---
 
 ## Why I Chose This Issue
 
-[1-2 paragraphs explaining why this issue interests you, how it matches your skills/learning goals, what you hope to learn]
+When looking for issues, this project in particular sparked my interest because of its correlation to AI and Robotics. I have worked on robotics in high school under FRC and wanted to learn more about ROS and the software behind robots in the industry. The issue is labeled good for first time contributors, albeit being slightly complex. Personally, I feel up for the challenge though!
+
+There were a few attempts made to try and make a change, but each attempt seems to be "vibe-codey" or ignored by the developers. Overall, it seemed like a pretty complex and interesting challenge that i felt up to tackling since it was noted as a first issue and is in fields I have some exposure to.
+
+I have a pretty good understanding of the issue and what they are hoping to accomplish. However, I will be reaching out to them on some specific issues I may face while implementing some of my robotics background.
 
 ---
 
