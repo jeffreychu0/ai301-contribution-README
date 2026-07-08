@@ -3,7 +3,7 @@
 **Contribution Number: 1** 
 **Student:** Jeffrey Chu
 **Issue:** https://github.com/dimensionalOS/dimos/issues/1627 
-**Status:** Phase 1 Complete
+**Status:** Phase 2 in progress
 
 ---
 
@@ -21,19 +21,23 @@ I have a pretty good understanding of the issue and what they are hoping to acco
 
 ### Problem Description
 
-[In your own words, what's broken or missing?]
+This issue highlights a key factorization change. Currently, the transform trees used in dimos only supports the ROS version of TF Trees. This becomes problematic whenever we want to use rerun, a separate library that leverages transform trees.
+
+The workaround that was created was that the developers hard-coded the TF Trees when running a rerun-bridge TF Tree. This prevents any issues whenever dealing with the different TF Trees that are generally faced. 
+
+In order to fix this issue, we need to design the rerun-bridge workflow to run dimos tf services (and therefore convert the ros TF to the rerun TF)
 
 ### Expected Behavior
 
-[What should happen?]
+While running the rerun-bridge workflow, the rerun-bridge should run the standard TF trees built by dimos, naturally handling both the ROS tf trees and the rerun-bridge TF Trees
 
 ### Current Behavior
 
-[What actually happens?]
+instead of handling the rerun tf trees properly, the tf tree is instead hard-coded, forcing rerun-bridge to use an incorrect TF tree since the current code does not support the rerun-bridge TF trees
 
 ### Affected Components
 
-[Which parts of the codebase are involved?]
+Primarily affects the rerun-bridge workflow and how it handles transform logic. It would also remove the hard-coded transform trees that are previously used in dimos
 
 ---
 
@@ -41,7 +45,11 @@ I have a pretty good understanding of the issue and what they are hoping to acco
 
 ### Environment Setup
 
-[Notes on setting up your local development environment - challenges you faced, how you solved them]
+I had also initially git cloned the entire repo, and it took over an hour to clone originally. This was because they leveraged github large file storage, which downloaded very slow with the standard git clone. They note that you shouldn't install the large files that are in the repo, which was what I should have tried before
+
+While setting up the environment, I noticed that it does not run on windows (linux only), this means that I would need to install WSL or the equivalent to effectively run dimos
+
+Additionally, the install of WSL took over 20 minutes since I had to download the Ubuntu OS version of WSL. Theres a pretty steep learning curve to the ins and outs of linux, which has been pretty difficult so far.
 
 ### Steps to Reproduce
 
