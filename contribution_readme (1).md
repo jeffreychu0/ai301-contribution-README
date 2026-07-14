@@ -51,6 +51,12 @@ While setting up the environment, I noticed that it does not run on windows (lin
 
 Additionally, the install of WSL took over 20 minutes since I had to download the Ubuntu OS version of WSL. Theres a pretty steep learning curve to the ins and outs of linux, which has been pretty difficult so far.
 
+After installing WSL, there was still a major learning curve in how to setup Dimos to work on my machine, While trying to run it, various commands like apt failed.
+
+After trying to run it on my machine, a major error occurred that could either be because of WSL or another issue. 
+
+<img width="1118" height="707" alt="image" src="https://github.com/user-attachments/assets/4a677918-74bf-4b92-8af6-7a5fad9b6200" />
+
 ### Steps to Reproduce
 
 1. [Step 1]
