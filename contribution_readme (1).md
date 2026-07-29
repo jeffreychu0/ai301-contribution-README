@@ -3,7 +3,7 @@
 **Contribution Number: 1** 
 **Student:** Jeffrey Chu
 **Issue:** https://github.com/dimensionalOS/dimos/issues/1627 
-**Status:** Phase 2 in progress
+**Status:** Phase 2 Complete - Phase 3 in progress
 
 ---
 
@@ -65,15 +65,17 @@ After adjusting the WSL environment, I had successfully ran DimOS for the first 
 
 ### Steps to Reproduce
 
-1. [Step 1]
-2. [Step 2]
-3. [Observed result]
+1. In the dimos terminal, run the command ```dimos --transport lcm rerun-bridge``` so that the rerun-bridge utility will run
+2. In order for a TF tree to be visualized, we need to send a TF tree using the dimos CLI. using the command ```dimos --transport lcm topic send /tf "TFMessage(Transform(frame_id='world', child_frame_id='base_link', translation=Vector3(0, 0, 0), rotation=Quaternion(0, 0, 0, 1)), Transform(frame_id='base_link', child_frame_id='camera', translation=Vector3(0.2, 0, 0.5), rotation=Quaternion(0, 0, 0, 1)))"```, we can send a TF tree o
+3. After running, we can see that a TF object that we had sent was uploaded, but the rerun-bridge does not correctly show any TF bridge on the world. This is the exact issue we are trying to fix
 
 ### Reproduction Evidence
 
-- **Commit showing reproduction:** [Link to commit in your fork]
-- **Screenshots/logs:** [If applicable]
-- **My findings:** [What you discovered during reproduction]
+- **Commit showing reproduction:** https://github.com/jeffreychu0/dimos/commit/0a18b91caac55c4ee818743705619cdf53574c81
+- **Screenshots/logs:** 
+<img width="1916" height="1073" alt="image" src="https://github.com/user-attachments/assets/215c7e86-9d2c-4ca1-94bf-5f8b9221bbd3" />
+
+- **My findings:** After analyzing the rerun-bridge without any TF tree support, it's clear that the TF trees that are originally supposed to show up on the world just aren't working at all, even if they are send directly via dimos. Will have to take a look into how other workflows implement the tf trees and implement it in a similar way that they do.
 
 ---
 
