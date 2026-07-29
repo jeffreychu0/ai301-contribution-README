@@ -57,6 +57,12 @@ After trying to run it on my machine, a major error occurred that could either b
 
 <img width="1118" height="707" alt="image" src="https://github.com/user-attachments/assets/4a677918-74bf-4b92-8af6-7a5fad9b6200" />
 
+This error was resolved after re-creating the repo in the WSL environment instead of an external drive. With the external drive, there were permission issues associated with modifying contents in the windows-based drive using WSL. After moving it to the WSL environment, there were no longer any issues because WSL has full permissions to its own env.
+
+After adjusting the WSL environment, I had successfully ran DimOS for the first time using their replay script. 
+
+<img width="1919" height="1078" alt="image" src="https://github.com/user-attachments/assets/324b2f01-23e8-4e69-a8b1-7cfd16d4c545" />
+
 ### Steps to Reproduce
 
 1. [Step 1]
