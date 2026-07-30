@@ -83,26 +83,29 @@ After adjusting the WSL environment, I had successfully ran DimOS for the first 
 
 ### Analysis
 
-[Your analysis of the root cause - what's causing the issue?]
+So far, The biggest note on the root cause that I have recognized is that previously, a band-aid fix was used to solve issues cited in the issue. Particularly, the TF tree that is formed when running rerun-bridge, under dimos/robot/unitree/go2/blueprints/basic/unitree_go2_basic.py, is fabricated to be a "placeholder" and is not being updated, which was what I had seen when I began debugging the specific issue. 
 
 ### Proposed Solution
 
-[High-level description of your fix approach]
+Instead of leaving placeholders for the TF tree under dimos/robot/unitree/go2/blueprints/basic/unitree_go2_basic.py, I should update the file to leverage the TF tree service and update everything under dimos/protocol/tf/tf.py. I would import it, update all of the commands so that it would use the items inside of tf.py, and then test to ensure that the TF tree will show up if I upload one via dimos.
 
 ### Implementation Plan
 
 Using UMPIRE framework (adapted):
 
-**Understand:** [Restate the problem]
+**Understand:** As it stands, the Dimos rerun-bridge service by itself does not update the TF trees automatically because of a mismatched configuration within the rerun-bridge service.
 
-**Match:** [What similar patterns/solutions exist in the codebase?]
+**Match:** Analyzing the other files within the system and how they leverage the TF service would be great, taking the way that they use the TF service and implementing that into the rerun-bridge standalone.
 
-**Plan:** [Step-by-step implementation plan]
-1. [Modify file X to do Y]
-2. [Add function Z]
-3. [Update tests]
+**Plan:** 
+1. Remove any hard-coded TF trees that were previously added by the developers
+2. Analyze the rerun.io implementation of TF trees, see how other services have implemented the TF tree service so that I could update it on the unitree_go2_basic blueprint
+3. Determine if there are any tests that need to be created to ensure that this works, either by manually testing or creating tests that can be run to ensure it all works.
 
-**Implement:** [Link to your branch/commits as you work]
+**Implement:** 
+Branch: https://github.com/dimensionalOS/dimos/compare/main...jeffreychu0:dimos:feat/rerun-bridge-tf-reconstruction
+Commit 1: Remove scaffolding for the hard coded TF trees that were formerly placed. https://github.com/jeffreychu0/dimos/commit/0a18b91caac55c4ee818743705619cdf53574c81
+Commit 2: 
 
 **Review:** [Self-review checklist - does it follow the project's contribution guidelines?]
 
