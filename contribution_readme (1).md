@@ -3,7 +3,7 @@
 **Contribution Number: 1** 
 **Student:** Jeffrey Chu
 **Issue:** https://github.com/dimensionalOS/dimos/issues/1627 
-**Status:** Phase 2 Complete - Phase 3 in progress
+**Status:** Phase 4 Complete - PR Submitted!
 
 ---
 
@@ -105,11 +105,15 @@ Using UMPIRE framework (adapted):
 **Implement:** 
 Branch: https://github.com/dimensionalOS/dimos/compare/main...jeffreychu0:dimos:feat/rerun-bridge-tf-reconstruction
 Commit 1: Remove scaffolding for the hard coded TF trees that were formerly placed. https://github.com/jeffreychu0/dimos/commit/0a18b91caac55c4ee818743705619cdf53574c81
-Commit 2: 
+Commit 2: Implemented logic to fix the TF Chain based on TF messages. https://github.com/dimensionalOS/dimos/commit/568e11adec8d82b881515bf5b50ee82eb3a73dbb
+Commit 3: Added vector visualization for standard rerun to debug code. https://github.com/dimensionalOS/dimos/commit/56cd3d2454891c5e57f72e956249395b9fe3e07c
+Commit 4: Created test cases for running rerun-bridge https://github.com/dimensionalOS/dimos/commit/e414c4208ebe07f0c40ebbabb1f5b33a1e54c56b
+Commit 5: merge to main (prevent merge conflicts) https://github.com/dimensionalOS/dimos/commit/580869d9d5bb45446b9088cabce82c6b6d014893
+Commit 6: AI simplification of code https://github.com/dimensionalOS/dimos/commit/e81a2f14693190cb1521967028dbe51e77e7f348
 
-**Review:** [Self-review checklist - does it follow the project's contribution guidelines?]
+**Review:** Overall, the commits follow the contribution guidelines. The big thing that they require is that you're able to describe the key changes and why they were made. As I analyzed each commit, I h
 
-**Evaluate:** [How will you verify it works?]
+**Evaluate:** Through Commit 3, I had made a slight visual change that would make debugging the specific TF trees in rerun bridge easier to analyze as I made code changes. Now, whenever we run the code with an external TF script, the TFs will show up as vectors instead of not showing up at all in the original experiment
 
 ---
 
@@ -117,50 +121,100 @@ Commit 2:
 
 ### Unit Tests
 
-- [ ] Test case 1: [Description]
-- [ ] Test case 2: [Description]
-- [ ] Test case 3: [Description]
+- [X] test_tfmessage_logs_tree_shaped_entity_paths: Feed an TFMessage and determine if they read out the whole TF Tree including all parent frames
+- [X] test_tfmessage_reanchors_when_parent_arrives_late: Can we connect a child TF to the parent TF if the parent comes after the child
+- [X] test_tf_chain_stops_on_cycle: will a cyclic graph cause issues for the TF trees
+- [X] test_tfmessage_throttling_keeps_feeding_the_tree: Prev there was a throttle created on the TF messages, will that throttle prevent issues when finding tf trees?
 
 ### Integration Tests
 
-- [ ] Integration scenario 1
-- [ ] Integration scenario 2
+- [X] With the new implemented rerun-bridge code, does any of the integration tests in functional workflows have issues? (all tests passed)
 
 ### Manual Testing
 
-[What you tested manually and results]
+By running dimos rerun-bridge and creating an external TF communication pipeline, I determined if the TF trees were being drawn in rerun as the messages were being received. After running, I confirmed that they were being drawn properly.
 
 ---
 
 ## Implementation Notes
 
-### Week [X] Progress
+### Week [8] Progress
 
-[What you built this week, challenges faced, decisions made]
+Removed the blueprint's go2 interface, assumed that by removing it, there would be nothing else using it. (This was later proven wrong in testing)
 
-### Week [Y] Progress
+### Week [9] Progress
 
-[Continue documenting as you work]
+- Leveraged AI to begin scaffolding a general solution. While developing, it ended up making a bunch of unnecessary changes (it was trying to own the project with its own optimizations).
+
+Ex: it completely modified the workflow for the throttling into a bunch of new methods since it thought that was optimal. 
+
+After making sure everything worked, I modified the code back to minimum changes necessary to make the specific issue resolved. 
 
 ### Code Changes
 
-- **Files modified:** [List]
-- **Key commits:** [Links to important commits]
-- **Approach decisions:** [Why you chose certain approaches]
+- **Files modified:** 
+    dimos/msgs/tf2_msgs/TFMessage.py, 
+    dimos/visualization/rerun/bridge.py, 
+    dimos/visualization/rerun/test_tf_bridge.py
+- **Key commits:** 
+    Commit 2: logical fix impl. https://github.com/dimensionalOS/dimos/commit/568e11adec8d82b881515bf5b50ee82eb3a73dbb, 
+    Commit 3: Vector visualization fix: https://github.com/dimensionalOS/dimos/commit/56cd3d2454891c5e57f72e956249395b9fe3e07c, 
+    Commit 4: test case creation: https://github.com/dimensionalOS/dimos/commit/e414c4208ebe07f0c40ebbabb1f5b33a1e54c56b, 
+    Commit 6 Simplification using AI tools https://github.com/dimensionalOS/dimos/commit/e81a2f14693190cb1521967028dbe51e77e7f348]
+- **Approach decisions:** 
+    There were a few specific approaches I had done to make this PR finalized. First, as an initial test, I had used AI to understand exactly what it is I needed to accomplish. I needed to figure out the exact bridge file that needed to be modified, the specific changes that needed to be made so that the code would work, etc. After coding with the Ai agent, I ended up getting lost in some of the specific details it created since it became very verbose. One of the contributing guidelines is to be able to explain every line of code in the repo, which was why I asked AI to simplify it down to the bare minimum points. Instead of making premature optimizations, it'd be better to take steps one at a time and follow the code conventions prev. developers have built up themselves. 
 
 ---
 
 ## Pull Request
 
-**PR Link:** [GitHub PR URL when submitted]
+**PR Link:** https://github.com/dimensionalOS/dimos/pull/3371
 
-**PR Description:** [Draft or final PR description - much of the content above can be adapted]
+**PR Description:** 
+
+## Contribution path
+
+- Linked issue or discussion: DIM-721 / #1627  / https://github.com/dimensionalOS/dimos/issues/1627
+
+## Problem
+
+Within the rerun-bridge standalone workflow, the TF trees that are generated are hard-coded based on the unitree blueprints. They don't leverage the TF tree service and lead to broken TF trees that aren't generated whenever the rerun-bridge is ran by itself
+
+## Solution
+
+<!-- What you changed and why this approach -->
+<!-- Key design decisions / tradeoffs -->
+<!-- Keep it high-signal; deep planning belongs in the issue. -->
+
+- Created a variable for axis-length within rerun-bridge to visualize TF changes (invisible otherwise)
+- Setup rerun-bridge to connect chaining TF paths from TF messages together to formulate the final TF tree
+    -> Within the TODO / issue, it stated that the TF service has a function to rebuild the TF trees. However, it was missing functionality to find the parent through directed ancestry, The new methods in rerun-bridge are there to perform that missing functionality
+- Created tests to verify TF trees are created properly even with throttling or chaining issues
+
+## How to Test
+
+GUI Test: 
+dimos rerun-bridge
+
+NOTE: the GUI test will only showcase the TF trees if another process (a script, for example) is publishing it to the rerun service. 
+
+Test Suite: 
+.venv/bin/pytest dimos/visualization/rerun/test_tf_bridge.py -q
+
+## AI assistance
+
+Claude Code with Opus 5, Wrote all code while being supervised on the changes it made
+
+## Checklist
+
+- [X] I have read and approved the [CLA](https://github.com/dimensionalOS/dimos/blob/main/CLA.md).
+
 
 **Maintainer Feedback:**
 - [Date]: [Summary of feedback received]
 - [Date]: [How you addressed it]
 
-**Status:** [Awaiting review / Iterating / Approved / Merged]
+**Status:** Awaiting Review
 
 ---
 
@@ -168,20 +222,28 @@ Commit 2:
 
 ### Technical Skills Gained
 
-[What you learned technically]
+I learned a lot about setting up open source projects and working with code that I have never seen before, primarily having to understand the key elements of a code base I've never used before and trying to implement them into a workflow that I am developing with.
 
 ### Challenges Overcome
 
-[What was hard and how you solved it]
+Getting the project started and the repo setup was personally the hardest thing for me, felt like I was running into issue after issue trying to setup WSL properly. 
+
+Getting a lot of feedback from peers on how to use WSL and other stuff really helped for this specific scenario
+
+Additionally, using AI to try and understand the code base while letting it write out a majority of the code felt really tricky for me, particularly determining what outputs are good or bad based on the level of stuff it adds. While developing, I had a lot of bloating issues where the AI system would create brand new methods for no reason. 
+
+I think that as I do more open source contributions, getting a good flow of working with AI tools will be increasingly important so that I don't end up having to backtrack in the commits as often
 
 ### What I'd Do Differently Next Time
 
-[Reflection on your process]
+1. Leverage AI to understand the problems, while making as many minimal changes as possible. It'd be better if AI doesn't generate a bunch of new functions for something that was already implemented
+2. Creating a more succinct plan before coding: While developing, it was hard for me to follow with the Ai since my plan wasn't very strong. I should know what I want to have changed before AI changes it all. 
 
 ---
 
 ## Resources Used
 
-- [Link to helpful documentation]
-- [Tutorial or Stack Overflow post that helped]
-- [GitHub issues or discussions that helped]
+- PR's from prev. developers that had failed or were not pushed of the first contributions
+- Youtube videos on how to use WSL
+- rerun documentation
+- WSL documentation
